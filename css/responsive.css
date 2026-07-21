@@ -1,10 +1,42 @@
 @media (max-width: 900px) {
-  .catalog-container {
+  .catalog-container,
+  .home-cards,
+  .data-grid,
+  .articles-grid,
+  .blog-grid,
+  .material-grid,
+  .project-grid,
+  .featured-row,
+  .footer-container {
     grid-template-columns: 1fr;
   }
 
   .sidebar-filters {
     margin-bottom: 1.5rem;
+  }
+
+  .hero-actions,
+  .search-input-wrapper,
+  .projects-controls,
+  .contact-details,
+  .articles-hero-copy,
+  .blog-search-area,
+  .search-form {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .search-input-wrapper {
+    align-items: stretch;
+  }
+
+  .top-header {
+    padding: 0.9rem 1rem;
+  }
+
+  .header-container {
+    flex-wrap: wrap;
+    justify-content: space-between;
   }
 }
 
@@ -24,5 +56,228 @@
 
   .search-submit-btn {
     width: 100%;
+  }
+}
+
+@media (max-width: 1100px) {
+  .page-wrap,
+  .home-content,
+  .articles-page,
+  .blog-page,
+  .projects-page,
+  .hero-search,
+  .catalog-container,
+  .login-hero,
+  .page-hero {
+    max-width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .footer-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+@media (max-width: 980px) {
+  .home-cards,
+  .data-grid,
+  .articles-grid,
+  .blog-grid,
+  .material-grid,
+  .project-grid,
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+
+  .projects-controls,
+  .contact-details,
+  .blog-layout,
+  .hero-actions,
+  .search-input-wrapper,
+  .search-form,
+  .projects-summary,
+  .blog-search-input,
+  .footer-container {
+    gap: 1rem;
+  }
+
+  .projects-controls,
+  .contact-details,
+  .blog-layout {
+    display: grid;
+  }
+
+  .hero-actions,
+  .search-input-wrapper,
+  .search-form,
+  .blog-search-input,
+  .footer-links {
+    display: grid;
+  }
+
+  .blog-search-input,
+  .search-input-wrapper,
+  .search-form {
+    width: 100%;
+  }
+
+  .blog-search-input {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .top-header,
+  .main-nav,
+  .page-wrap,
+  .home-content,
+  .page-hero,
+  .hero-search,
+  .catalog-container,
+  .login-hero,
+  .articles-page,
+  .blog-page,
+  .projects-page {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .header-container {
+    flex-direction: column;
+    gap: 0.9rem;
+    align-items: stretch;
+  }
+
+  .nav-list {
+    flex-direction: column;
+  }
+
+  .nav-list li a {
+    padding: 0.9rem 1rem;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .main-nav {
+    overflow-x: hidden;
+  }
+
+  .footer-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .footer-newsletter,
+  .footer-links,
+  .footer-brand {
+    width: 100%;
+  }
+}
+
+@media (max-width: 760px) {
+  .projects-controls,
+  .contact-details,
+  .blog-search-area,
+  .hero-actions,
+  .search-input-wrapper,
+  .search-form,
+  .projects-summary,
+  .main-nav,
+  .footer-container {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .projects-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .project-grid,
+  .blog-grid,
+  .material-grid,
+  .home-cards,
+  .data-grid,
+  .articles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search-input-wrapper {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-input-wrapper input[type="text"],
+  .search-input-wrapper input[type="search"],
+  .blog-search-input input,
+  .contact-form input,
+  .contact-form textarea,
+  .local-login-form input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .search-submit-btn,
+  .btn-primary,
+  .btn-ghost,
+  .login-btn,
+  .cta-btn,
+  .secondary-btn {
+    width: 100%;
+  }
+
+  .project-card,
+  .blog-card,
+  .contact-card,
+  .article-card,
+  .login-card,
+  .hero-search,
+  .page-hero {
+    border-radius: 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  .site-title {
+    font-size: 1.05rem;
+  }
+
+  .nav-list li a {
+    padding: 0.8rem 0.9rem;
+  }
+
+  .header-container {
+    padding-bottom: 0.5rem;
+  }
+
+  .blog-search-area,
+  .hero-search,
+  .page-hero,
+  .contact-card,
+  .login-card,
+  .project-card,
+  .article-card {
+    padding: 1.2rem;
+  }
+
+  .projects-hero,
+  .home-hero,
+  .articles-hero,
+  .contact-card-visual,
+  .blog-search-area {
+    padding: 1.5rem 1rem;
+  }
+
+  .hero-content h2,
+  .blog-search-area h1,
+  .projects-hero h1,
+  .page-hero h1,
+  .articles-hero h1 {
+    font-size: clamp(1.75rem, 6vw, 2.5rem);
   }
 }

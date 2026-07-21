@@ -127,7 +127,34 @@ document.addEventListener("DOMContentLoaded", () => {
   const filterForm = document.getElementById("filter-form");
   const searchInput = document.getElementById("search-input");
   const clearBtn = document.getElementById("clear-filters-btn");
+  const filterToggleBtn = document.getElementById('filter-toggle');
+  const filterPanel = document.getElementById('filter-panel');
+  const closeFilterBtn = document.getElementById('close-filter-panel');
   const paginationContainer = document.getElementById('pagination');
+
+  const filterOverlay = document.createElement('div');
+  filterOverlay.className = 'filter-overlay';
+  document.body.appendChild(filterOverlay);
+
+  function openFilterPanel() {
+    if (!filterPanel) return;
+    filterPanel.classList.add('open');
+    filterOverlay.classList.add('open');
+    document.body.classList.add('no-scroll');
+    filterToggleBtn?.setAttribute('aria-expanded', 'true');
+  }
+
+  function closeFilterPanel() {
+    if (!filterPanel) return;
+    filterPanel.classList.remove('open');
+    filterOverlay.classList.remove('open');
+    document.body.classList.remove('no-scroll');
+    filterToggleBtn?.setAttribute('aria-expanded', 'false');
+  }
+
+  filterToggleBtn?.addEventListener('click', openFilterPanel);
+  closeFilterBtn?.addEventListener('click', closeFilterPanel);
+  filterOverlay.addEventListener('click', closeFilterPanel);
 
   // Detail modal
   const detailModal = document.createElement('div');

@@ -57,10 +57,18 @@
   </section>
 
   <main class="catalog-container">
-    
-    <aside class="sidebar-filters">
+    <div class="filter-dock">
+      <button id="filter-toggle" class="filter-toggle-btn" aria-expanded="false" aria-controls="filter-panel">
+        Filters
+      </button>
+    </div>
+
+    <aside class="sidebar-filters" id="filter-panel">
       <div class="filter-header">
-        <h3>FILTERS</h3>
+        <div style="display:flex; align-items:center; gap:1rem;">
+          <h3>FILTERS</h3>
+          <button id="close-filter-panel" type="button" class="filter-close-btn" aria-label="Close filters">✕</button>
+        </div>
         <button id="clear-filters-btn" type="button" class="btn-clear">Clear Filters</button>
       </div>
 
