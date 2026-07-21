@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blogs - Digital Material Library</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="top-header">
+    <div class="header-container">
+      <div class="brand">
+        <img src="assets/logo/logo2.png" alt="BITS Design Logo" class="logo" onerror="this.onerror=null; this.src='https://via.placeholder.com/120x40?text=BITS+Design';" />
+        <span class="site-title">Digital Material Library</span>
+      </div>
+      <div class="header-actions">
+        <a href="login.html" class="login-btn">Login / Profile</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <ul class="nav-list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="material.html">Material Library</a></li>
+      <li><a href="blogs.html" class="active">Blogs</a></li>
+      <li><a href="articles.html">Articles</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="training.html">Training</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="#" class="nav-request-btn">Request Material</a></li>
+    </ul>
+  </nav>
+
+  <main class="blog-page">
+    <section class="blog-search-area">
+      <div class="blog-search-copy">
+        <h1>Discover our latest news</h1>
+        <p class="blog-search-text">Find updates, stories, and practical insight from the makers and material experts behind BITS Design.</p>
+      </div>
+    </section>
+
+    <section class="blog-layout">
+      <div class="blog-main">
+        <div class="blog-main-heading">
+          <h2>Whiteboards are remarkable.</h2>
+        </div>
+        <div class="blog-grid">
+          <article class="blog-card" data-title="How materials shape healthy learning spaces" data-badge="Health & Nutrition" data-date="Mar 18, 2026" data-content="Materials shape the places where we learn and build. Explore how texture, durability, and finish influence workshop comfort, safety, and shared creativity. This story breaks down the materials used in modern learning spaces and why they matter for makers.">
+            <div class="blog-card-overlay"></div>
+            <div class="blog-card-content">
+              <span class="blog-badge">Health & Nutrition</span>
+              <h3>How materials shape healthy learning spaces</h3>
+              <p>Discover how surface finish, ergonomics, and workshop design create safer spaces for makers.</p>
+            </div>
+          </article>
+          <article class="blog-card" data-title="Minimal materials, maximum impact" data-badge="Design & Craft" data-date="Feb 10, 2026" data-content="The best designs often begin with fewer materials and smarter decisions. This piece explores how minimalist material choices can heighten craftsmanship, reduce waste, and create memorable, functional prototypes.">
+            <div class="blog-card-overlay"></div>
+            <div class="blog-card-content">
+              <span class="blog-badge">Design & Craft</span>
+              <h3>Minimal materials, maximum impact</h3>
+              <p>Learn why thoughtful material choices can turn a simple project into a memorable product.</p>
+            </div>
+          </article>
+          <article class="blog-card" data-title="Workshop stories from makers in the lab" data-badge="Innovation" data-date="Jan 28, 2026" data-content="From rapid prototyping to material testing, discover the stories of makers who pushed ideas forward in our lab. Read their process, material choices, and what they learned in the journey from concept to build.">
+            <div class="blog-card-overlay"></div>
+            <div class="blog-card-content">
+              <span class="blog-badge">Innovation</span>
+              <h3>Workshop stories from makers in the lab</h3>
+              <p>Read how students and faculty are using our material library to prototype faster and smarter.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <aside class="blog-sidebar">
+        <div class="sidebar-block">
+          <div class="sidebar-title">Featured</div>
+          <div class="sidebar-item">
+            <img src="https://images.unsplash.com/photo-1523475496153-3d6cc9546b8d?auto=format&fit=crop&w=120&q=80" alt="Featured" />
+            <div>
+              <p class="sidebar-date">Mar 08, 2026</p>
+              <strong>Material trends shaping workshops</strong>
+            </div>
+          </div>
+          <div class="sidebar-item">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=120&q=80" alt="Featured" />
+            <div>
+              <p class="sidebar-date">Feb 22, 2026</p>
+              <strong>Better prototypes with chosen materials</strong>
+            </div>
+          </div>
+        </div>
+        <div class="sidebar-block">
+          <div class="sidebar-title">Latest</div>
+          <div class="sidebar-item">
+            <img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&w=120&q=80" alt="Latest" />
+            <div>
+              <p class="sidebar-date">Apr 10, 2026</p>
+              <strong>Small changes that improve build quality</strong>
+            </div>
+          </div>
+          <div class="sidebar-item">
+            <img src="https://images.unsplash.com/photo-1487014679447-9f8336841d58?auto=format&fit=crop&w=120&q=80" alt="Latest" />
+            <div>
+              <p class="sidebar-date">Apr 02, 2026</p>
+              <strong>How to select the right sheet material</strong>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="blog-modal" id="blog-modal">
+    <div class="blog-modal-card">
+      <button class="blog-modal-close" id="blog-modal-close" aria-label="Close dialog">✕</button>
+      <div class="blog-modal-inner">
+        <span class="blog-badge" id="modal-badge">Innovation</span>
+        <h2 id="modal-title">Modal Title</h2>
+        <p class="blog-modal-date" id="modal-date">Jan 01, 2026</p>
+        <p class="blog-modal-text" id="modal-text">Full blog content goes here. This panel expands the story so readers can dive deeper into the design and material narrative.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const blogCards = document.querySelectorAll('.blog-card');
+    const modal = document.getElementById('blog-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBadge = document.getElementById('modal-badge');
+    const modalDate = document.getElementById('modal-date');
+    const modalText = document.getElementById('modal-text');
+    const modalClose = document.getElementById('blog-modal-close');
+
+    blogCards.forEach(card => {
+      card.addEventListener('click', () => {
+        modalTitle.textContent = card.dataset.title;
+        modalBadge.textContent = card.dataset.badge;
+        modalDate.textContent = card.dataset.date;
+        modalText.textContent = card.dataset.content;
+        modal.classList.add('open');
+      });
+    });
+
+    modalClose.addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) {
+        modal.classList.remove('open');
+      }
+    });
+  </script>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <strong>BITS Design</strong>
+        <p>Digital Material Library</p>
+      </div>
+      <div class="footer-links">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="material.html">Material Library</a></li>
+          <li><a href="blogs.html">Blogs</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="training.html">Training</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-newsletter">
+        <h3>Newsletter</h3>
+        <p>Stay updated with new materials and maker guides.</p>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 BITS Design Digital Material Library</div>
+  </footer>
+  <script src="css/site.js"></script>
+</body>
+</html>

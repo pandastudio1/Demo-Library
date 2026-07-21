@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BITS Design - Digital Material Library</title>
+  
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <header class="top-header">
+    <div class="header-container">
+      <div class="brand">
+        <img src="assets/logo/logo2.png" alt="BITS Design Logo" class="logo" onerror="this.onerror=null; this.src='https://via.placeholder.com/120x40?text=BITS+Design';" />
+        <span class="site-title">Digital Material Library</span>
+      </div>
+      <div class="header-actions">
+        <a href="login.html" class="login-btn">Login / Profile</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <ul class="nav-list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="material.html" class="active">Material Library</a></li>
+      <li><a href="blogs.html">Blogs</a></li>
+      <li><a href="articles.html">Articles</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="training.html">Training</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="#" class="nav-request-btn">Request Material</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero-search">
+    <div class="hero-content">
+      <h2>Explore Materials, Processes, & Technologies</h2>
+      <p>Search Material, Process, Machine, Keyword...</p>
+      
+      <form id="hero-search-form" class="search-form" onsubmit="event.preventDefault();">
+        <div class="search-input-wrapper">
+          <input 
+            type="text" 
+            id="search-input"
+            name="query" 
+            placeholder="Search materials, processes, machines or keywords..." 
+            aria-label="Search materials"
+          />
+        </div>
+        <button type="submit" class="search-submit-btn">Search</button>
+      </form>
+    </div>
+  </section>
+
+  <main class="catalog-container">
+    
+    <aside class="sidebar-filters">
+      <div class="filter-header">
+        <h3>FILTERS</h3>
+        <button id="clear-filters-btn" type="button" class="btn-clear">Clear Filters</button>
+      </div>
+
+      <form id="filter-form">
+        <fieldset class="filter-group">
+          <legend>Category</legend>
+          <label><input type="checkbox" name="category" value="Wood & Timber"> Wood & Timber</label>
+          <label><input type="checkbox" name="category" value="Metals"> Metals</label>
+          <label><input type="checkbox" name="category" value="Plastics"> Plastics</label>
+          <label><input type="checkbox" name="category" value="Foams"> Foams</label>
+          <label><input type="checkbox" name="category" value="Paper & Boards"> Paper & Boards</label>
+          <label><input type="checkbox" name="category" value="Textiles & Leather"> Textiles & Leather</label>
+          <label><input type="checkbox" name="category" value="Glass & Ceramics"> Glass & Ceramics</label>
+          <label><input type="checkbox" name="category" value="Composites"> Composites</label>
+          <label><input type="checkbox" name="category" value="3D Printing Materials"> 3D Printing Materials</label>
+          <label><input type="checkbox" name="category" value="Bio & Sustainable Materials"> Bio & Sustainable</label>
+        </fieldset>
+
+        <fieldset class="filter-group">
+          <legend>Compatible Machine</legend>
+          <label><input type="checkbox" name="machine" value="Laser Cutter"> Laser Cutter</label>
+          <label><input type="checkbox" name="machine" value="CNC Router"> CNC Router</label>
+          <label><input type="checkbox" name="machine" value="3D Printer"> 3D Printer</label>
+          <label><input type="checkbox" name="machine" value="Waterjet"> Waterjet</label>
+          <label><input type="checkbox" name="machine" value="Hand Tools"> Hand Tools</label>
+        </fieldset>
+
+        <fieldset class="filter-group">
+          <legend>Recyclable</legend>
+          <label><input type="checkbox" name="recyclable" value="Yes"> Recyclable Only</label>
+        </fieldset>
+      </form>
+    </aside>
+
+    <section class="material-content">
+      <div class="content-header">
+        <h2>MATERIAL CARDS</h2>
+        <span id="material-count" class="material-count">Showing 0 items</span>
+      </div>
+      <div id="material-grid" class="material-grid">
+        </div>
+        <div id="pagination" class="pagination" aria-label="Material pagination"></div>
+    </section>
+
+  </main>
+
+  <script src="css/material.js"></script>
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <strong>BITS Design</strong>
+        <p>Digital Material Library</p>
+      </div>
+      <div class="footer-links">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="material.html">Material Library</a></li>
+          <li><a href="blogs.html">Blogs</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="training.html">Training</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-newsletter">
+        <h3>Newsletter</h3>
+        <p>Stay updated with new materials and maker guides.</p>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 BITS Design Digital Material Library</div>
+  </footer>
+  <script src="css/site.js"></script>
+</body>
+</html>

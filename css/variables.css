@@ -1,0 +1,12 @@
+:root {
+  --primary-color: #003366;
+  --primary-hover: #002244;
+  --accent-color: #d9534f;
+  --bg-light: #f8f9fa;
+  --text-color: #333333;
+  --text-muted: #6c757d;
+  --border-color: #e0e0e0;
+  --white: #ffffff;
+  --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --border-radius: 6px;
+}

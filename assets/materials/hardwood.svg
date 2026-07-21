@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480">
+  <defs>
+    <linearGradient id="g1" x1="0" x2="1">
+      <stop offset="0" stop-color="#e6d0b3" />
+      <stop offset="1" stop-color="#b78652" />
+    </linearGradient>
+    <filter id="grain" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" result="t" />
+      <feColorMatrix type="saturate" values="0" />
+      <feBlend in="SourceGraphic" in2="t" mode="overlay" />
+    </filter>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#g1)" />
+  <!-- wood grain lines -->
+  <g opacity="0.18" stroke="#3a2a1a" stroke-width="6" fill="none" stroke-linecap="round">
+    <path d="M-20 80 C120 60, 200 90, 380 70 C540 50, 620 90, 820 60" />
+    <path d="M-20 140 C120 120, 220 150, 400 130 C560 110, 660 150, 820 120" />
+    <path d="M-20 200 C140 180, 260 210, 420 190 C580 170, 700 210, 820 180" />
+    <path d="M-20 260 C160 240, 300 270, 440 250 C600 230, 740 270, 820 240" />
+    <path d="M-20 320 C180 300, 340 330, 460 310 C620 290, 780 330, 820 300" />
+  </g>
+  <!-- knots -->
+  <ellipse cx="520" cy="180" rx="28" ry="16" fill="#7a4f30" opacity="0.45" />
+  <ellipse cx="300" cy="280" rx="18" ry="10" fill="#7a4f30" opacity="0.35" />
+  <g filter="url(#grain)" opacity="0.08">
+    <rect width="100%" height="100%" fill="#ffffff" />
+  </g>
+  <text x="24" y="460" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#ffffff" opacity="0.28">Hardwood — Placeholder</text>
+</svg>

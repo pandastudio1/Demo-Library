@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects - Digital Material Library</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="top-header">
+    <div class="header-container">
+      <div class="brand">
+        <img src="assets/logo/logo2.png" alt="BITS Design Logo" class="logo" onerror="this.onerror=null; this.src='https://via.placeholder.com/120x40?text=BITS+Design';" />
+        <span class="site-title">Digital Material Library</span>
+      </div>
+      <div class="header-actions">
+        <a href="login.html" class="login-btn">Login / Profile</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <ul class="nav-list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="material.html">Material Library</a></li>
+      <li><a href="blogs.html">Blogs</a></li>
+      <li><a href="articles.html">Articles</a></li>
+      <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="training.html">Training</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="#" class="nav-request-btn">Request Material</a></li>
+    </ul>
+  </nav>
+
+  <main class="projects-page">
+    <section class="projects-hero">
+      <div class="projects-hero-copy">
+        <p class="eyebrow">Project Portfolio</p>
+        <h1>56 Maker-Driven Projects</h1>
+        <p>Explore a curated collection of workshop, material, product, and innovation projects created for hands-on learning, research, and real-world prototyping.</p>
+      </div>
+    </section>
+
+    <section class="projects-explorer">
+      <div class="projects-summary">
+        <span id="projects-count">56 projects</span>
+        <span>Refine by category, skills, or technology tags.</span>
+      </div>
+
+      <div class="projects-controls">
+        <div class="controls-left">
+          <div class="filter-group search-group">
+            <label for="project-search">Search</label>
+            <div class="search-input">
+              
+              <input id="project-search" type="search" placeholder="Search skills, tech, or project name" />
+              <button id="clear-search" class="icon-small" aria-label="Clear search">✕</button>
+            </div>
+            <div class="applied-filters" id="applied-filters" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="controls-right">
+          <div class="filter-card">
+            <div class="filter-card-head">
+              <h4>Category</h4>
+              <button class="btn-clear-group" data-group="category" aria-label="Clear category filters">Clear</button>
+            </div>
+            <div class="checkbox-list" id="category-filters" role="list"></div>
+          </div>
+
+          <div class="filter-card">
+            <div class="filter-card-head">
+              <h4>Technologies</h4>
+              <button class="btn-clear-group" data-group="technology" aria-label="Clear technology filters">Clear</button>
+            </div>
+            <div class="checkbox-list" id="technology-filters" role="list"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-grid" id="project-grid" aria-live="polite"></div>
+    </section>
+
+    <div class="project-modal" id="project-modal" aria-hidden="true">
+      <div class="project-modal-card">
+        <button class="project-modal-close" aria-label="Close details">✕</button>
+        <span class="project-modal-tag" id="modal-category"></span>
+        <h2 id="modal-title"></h2>
+        <p class="project-modal-meta"><span id="modal-team"></span> · <span id="modal-tags"></span></p>
+        <p class="project-modal-summary" id="modal-summary"></p>
+        <div class="project-modal-sections">
+          <section>
+            <h3>Objective</h3>
+            <p id="modal-objective"></p>
+          </section>
+          <section>
+            <h3>Requirements</h3>
+            <p id="modal-requirements"></p>
+          </section>
+          <section>
+            <h3>Process</h3>
+            <p id="modal-process"></p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <strong>BITS Design</strong>
+        <p>Digital Material Library</p>
+      </div>
+      <div class="footer-links">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="material.html">Material Library</a></li>
+          <li><a href="blogs.html">Blogs</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="training.html">Training</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-newsletter">
+        <h3>Newsletter</h3>
+        <p>Stay updated with new materials and maker guides.</p>
+      </div>
+    </div>
+    <div class="footer-copy">© 2026 BITS Design Digital Material Library</div>
+  </footer>
+  <script src="css/site.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const projectsDatabase = [
+        { id: '1', title: 'Smart Indoor Air Quality Monitor', category: 'Electronics', tags: ['IoT', 'Sensors', '3D Printing'], summary: 'A compact monitor to visualize indoor air conditions and trigger ventilation cues.' },
+        { id: '2', title: 'Solar Powered Smart Bench', category: 'Electronics', tags: ['Solar', 'Embedded Systems', 'Metal Fabrication'], summary: 'A connected bench with solar charging and adaptive lighting for outdoor learning zones.' },
+        { id: '3', title: 'Interactive LED Wall Installation', category: 'Electronics', tags: ['Arduino', 'LEDs', 'Programming'], summary: 'A responsive illuminated wall that reacts to movement and sound with pixelated color shifts.' },
+        { id: '4', title: 'Smart Plant Monitoring System', category: 'Electronics', tags: ['IoT', 'PCB Design', 'Laser Cutting'], summary: 'A plant care system that tracks moisture, light and temperature with visual alerts.' },
+        { id: '5', title: 'Wireless Charging Desk Organizer', category: 'Electronics', tags: ['PCB', 'Product Design', 'CNC'], summary: 'A desktop organizer with integrated wireless charging and tool compartments.' },
+        { id: '6', title: 'Ergonomic Laptop Stand', category: 'Physical Product Design', tags: ['Wood', 'CNC', 'Ergonomics'], summary: 'A crafted adjustment stand that supports posture and cool airflow for laptop use.' },
+        { id: '7', title: 'Modular Study Table System', category: 'Physical Product Design', tags: ['Furniture Design', 'CNC Router'], summary: 'A configurable table system that adapts to group work, sketching, and display needs.' },
+        { id: '8', title: 'Foldable Bicycle Helmet Storage', category: 'Physical Product Design', tags: ['Plastic', 'Injection Moulding'], summary: 'An easy-fold storage tray that protects helmets and keeps entryways organized.' },
+        { id: '9', title: 'Sustainable Desk Organizer', category: 'Physical Product Design', tags: ['Bamboo', 'Laser Cutting'], summary: 'A sustainable organizer built from layered bamboo and precision laser joints.' },
+        { id: '10', title: 'Portable Emergency Light', category: 'Physical Product Design', tags: ['Electronics', '3D Printing'], summary: 'A handheld lighting solution designed for fast assembly and on-demand use.' },
+        { id: '11', title: 'Material Strength Comparison Kit', category: 'Material Studies', tags: ['Testing', 'Documentation'], summary: 'A kit to evaluate material performance under bending, compression, and abrasion.' },
+        { id: '12', title: 'Sustainable Packaging Material Study', category: 'Material Studies', tags: ['Paper', 'Biomaterials'], summary: 'An evaluation of packaging options with a focus on compostability and strength.' },
+        { id: '13', title: 'Laser Cutting Material Compatibility Guide', category: 'Material Studies', tags: ['Acrylic', 'MDF', 'Plywood'], summary: 'A practical guide to laser cutting settings and materials for prototyping.' },
+        { id: '14', title: 'Eco-Friendly Composite Material Development', category: 'Material Studies', tags: ['Bio-composites'], summary: 'A study of renewable composite blends for durable product applications.' },
+        { id: '15', title: '3D Printing Material Performance Analysis', category: 'Material Studies', tags: ['PLA', 'PETG', 'ABS'], summary: 'A comparison of additive manufacturing materials for strength and finish.' },
+        { id: '16', title: 'Digital Material Swatch Library', category: 'Material Studies', tags: ['Material Cataloguing'], summary: 'A searchable library of swatches and material data for rapid selection.' },
+        { id: '17', title: 'Acoustic Material Testing Panel', category: 'Material Studies', tags: ['Foam', 'Fabric', 'Wood'], summary: 'A panel system for testing sound absorption across common workshop materials.' },
+        { id: '18', title: 'Recycled Plastic Product Development', category: 'Material Studies', tags: ['Recycling', 'Extrusion'], summary: 'A prototype using recycled plastic stock to explore circular design outcomes.' },
+        { id: '19', title: 'Makerspace Safety Learning Kit', category: 'Learning', tags: ['Workshop Safety'], summary: 'A learning bundle built to teach safe tool use through interactive exercises.' },
+        { id: '20', title: 'Digital Fabrication Process Explorer', category: 'Learning', tags: ['CNC', 'Laser', '3D Printing'], summary: 'A tool to map fabrication workflows from design to final assembly.' },
+        { id: '21', title: 'Interactive Material Selection Tool', category: 'Learning', tags: ['Web Development', 'Database'], summary: 'A guided web app to match project needs with material properties.' },
+        { id: '22', title: 'AR-Based Workshop Orientation', category: 'Learning', tags: ['AR/VR', 'UX Design'], summary: 'An augmented reality orientation that helps learners explore workspace stations.' },
+        { id: '23', title: 'QR-Based Material Information System', category: 'Learning', tags: ['QR Codes', 'Database'], summary: 'A QR-driven system that surfaces material properties at each storage location.' },
+        { id: '24', title: 'Design Thinking Toolkit for Beginners', category: 'Learning', tags: ['Product Design Methodology'], summary: 'A beginner-focused set of tools and prompts for ideation and iteration.' },
+        { id: '25', title: 'Prototype Documentation & Portfolio System', category: 'Learning', tags: ['UX/UI', 'Web Platform'], summary: 'A platform for documenting project stages and sharing prototype stories.' },
+        { id: '26', title: 'Ambient Light-Responsive Desk Lamp', category: 'Electronics', tags: ['Microcontrollers', 'LED Control', 'Sensor Design'], summary: 'A lamp that shifts intensity and color based on ambient light changes.' },
+        { id: '27', title: 'AI-Assisted Materials Advisor', category: 'Learning', tags: ['Machine Learning', 'Material Data', 'Web App'], summary: 'An advisor that recommends materials based on project constraints and goals.' },
+        { id: '28', title: 'Modular Acoustic Booth', category: 'Physical Product Design', tags: ['Woodworking', 'Acoustic Panels', 'Joinery'], summary: 'A modular booth for focused recording and prototyping in noisy spaces.' },
+        { id: '29', title: 'Smart Waste Segregation Bin', category: 'Electronics', tags: ['Sensors', 'Embedded Systems', 'Design'], summary: 'A bin that intelligently sorts recyclables and compostable waste.' },
+        { id: '30', title: 'Digital Design Feedback Wall', category: 'Learning', tags: ['Interactive Display', 'User Research'], summary: 'A collaborative display for collecting feedback during design critiques.' },
+        { id: '31', title: 'Transparent Wearable HUD Prototype', category: 'Product Design', tags: ['Display Tech', 'Wearables', 'Ergonomics'], summary: 'A wearable heads-up display exploring transparent visual interfaces.' },
+        { id: '32', title: 'Adaptive Seating System', category: 'Physical Product Design', tags: ['Ergonomics', 'Mechanisms', 'Fabric'], summary: 'A seating system that adjusts support and comfort across body types.' },
+        { id: '33', title: 'Bio-Based Packaging Prototype', category: 'Material Studies', tags: ['Biomaterials', 'Molding', 'Sustainability'], summary: 'A prototype packaging solution made from compostable bio-based materials.' },
+        { id: '34', title: 'Customizable Workshop Tool Rack', category: 'Product Design', tags: ['CAD', 'Laser Cutting', 'Joinery'], summary: 'A flexible rack designed to keep tools visible, accessible and organized.' },
+        { id: '35', title: 'Haptic Interaction Study Panel', category: 'Innovation', tags: ['Sensors', 'UX', 'Prototyping'], summary: 'A study panel exploring touch feedback and physical interaction design.' },
+        { id: '36', title: 'Solar-Powered Urban Planter', category: 'Product Design', tags: ['Solar', 'Horticulture', 'Industrial Design'], summary: 'A planter with solar irrigation and a modern community-friendly aesthetic.' },
+        { id: '37', title: 'Masonry Texture Sampling Kit', category: 'Material Studies', tags: ['Surface Testing', 'Documentation'], summary: 'A kit for sampling and comparing masonry textures and finishes.' },
+        { id: '38', title: 'Interactive Assembly Tutorial Hub', category: 'Learning', tags: ['Instructional Design', 'Digital Media'], summary: 'An interactive hub that breaks assembly into clear, hands-on steps.' },
+        { id: '39', title: 'Maker Market Product Showcase', category: 'Product Design', tags: ['Branding', 'Display Design', 'Photography'], summary: 'A showcase format for presenting maker products with strong visuals.' },
+        { id: '40', title: 'Gesture-Controlled Fabric Cutter', category: 'Electronics', tags: ['Motion Sensors', 'Automation', 'Safety'], summary: 'A prototype cutter that responds to gesture commands for hands-free operation.' },
+        { id: '41', title: 'Carbon Fiber Composite Frame', category: 'Material Studies', tags: ['Composite Fabrication', 'Molding'], summary: 'A high-strength frame exploring lightweight composite manufacturing.' },
+        { id: '42', title: 'Smart Inventory Tracking Cart', category: 'Electronics', tags: ['RFID', 'IoT', 'Mechanical Design'], summary: 'A cart with smart tracking to keep workshop inventory organized and visible.' },
+        { id: '43', title: 'Reconfigurable Desk Platform', category: 'Physical Product Design', tags: ['Modular Design', 'CNC', 'Materials'], summary: 'A desk platform that can be reconfigured for different work modes.' },
+        { id: '44', title: 'Responsive Furniture Joint System', category: 'Product Design', tags: ['Mechanisms', 'CAD', 'Materials'], summary: 'A joint system that enables furniture to flex and adapt to use cases.' },
+        { id: '45', title: 'Material Lifecycle Tracking Dashboard', category: 'Learning', tags: ['Data Visualization', 'Sustainability'], summary: 'A dashboard to trace material use from sourcing to disposal.' },
+        { id: '46', title: 'Acoustic Performance Benchmarks', category: 'Material Studies', tags: ['Testing', 'Sound Analysis'], summary: 'A benchmark set for evaluating acoustic treatment materials.' },
+        { id: '47', title: 'AR-Assisted Material Training Lead', category: 'Learning', tags: ['AR', 'Training', 'UX'], summary: 'An AR experience designed to train users on material handling and selection.' },
+        { id: '48', title: 'Rapid Repair Kit for Prototypes', category: 'Physical Product Design', tags: ['Tool Design', 'Materials', 'Usability'], summary: 'A repair kit built to support fast fixes and prototype longevity.' },
+        { id: '49', title: 'Sensor-Enabled Safety Goggles', category: 'Electronics', tags: ['Sensors', 'Wearables', 'Safety'], summary: 'Safety goggles that monitor environment and user activity in real time.' },
+        { id: '50', title: 'Wearable Comfort Pressure Monitor', category: 'Innovation', tags: ['Wearables', 'Sensors', 'Data'], summary: 'A wearable monitor designed to measure pressure and comfort in use.' },
+        { id: '51', title: 'Product Label & Packaging System', category: 'Product Design', tags: ['Branding', 'Sustainable Packaging'], summary: 'A system that combines product labeling and sustainable packaging design.' },
+        { id: '52', title: 'Modular Lighting Sculpture', category: 'Physical Product Design', tags: ['LED', 'Fabrication', 'Sculptural Design'], summary: 'A lighting sculpture built from modular components and expressive form.' },
+        { id: '53', title: 'Bioplastic Material Casting Kit', category: 'Material Studies', tags: ['Bioplastics', 'Molding', 'Lab Work'], summary: 'A casting kit for experimenting with bioplastic materials and forms.' },
+        { id: '54', title: 'Circular Design Workshop Toolkit', category: 'Learning', tags: ['Design Thinking', 'Sustainability'], summary: 'A toolkit for teaching circular design methods and sustainable practice.' },
+        { id: '55', title: 'Innovator Collaboration Portal', category: 'Learning', tags: ['Web Development', 'Collaboration'], summary: 'A portal to connect makers, share ideas, and coordinate collaborative work.' },
+        { id: '56', title: 'Desktop Fabrication Control Panel', category: 'Electronics', tags: ['Interface Design', 'Embedded Systems'], summary: 'A control panel for desktop fabrication machines with intuitive controls.' }
+      ];
+
+      const enrichedProjects = projectsDatabase.map(project => ({
+        ...project,
+        team: `${project.category} Makers Team`,
+        objective: `Create ${project.title.toLowerCase()} by combining ${project.tags.slice(0, 2).join(', ')} with practical workshop techniques.`,
+        requirements: `Requires experience with ${project.tags.join(', ')} and thoughtful design attention to user goals.`,
+        process: `Prototype quickly, test iterations, document learnings, and refine through material exploration.`
+      }));
+
+      const projectGrid = document.getElementById('project-grid');
+      const countLabel = document.getElementById('projects-count');
+      const searchInput = document.getElementById('project-search');
+      const categoryFilters = document.getElementById('category-filters');
+      const technologyFilters = document.getElementById('technology-filters');
+      const modal = document.getElementById('project-modal');
+      const modalTitle = document.getElementById('modal-title');
+      const modalCategory = document.getElementById('modal-category');
+      const modalTeam = document.getElementById('modal-team');
+      const modalTags = document.getElementById('modal-tags');
+      const modalSummary = document.getElementById('modal-summary');
+      const modalObjective = document.getElementById('modal-objective');
+      const modalRequirements = document.getElementById('modal-requirements');
+      const modalProcess = document.getElementById('modal-process');
+      const modalClose = modal.querySelector('.project-modal-close');
+
+      const categories = [...new Set(enrichedProjects.map(project => project.category))].sort();
+      const technologies = [...new Set(enrichedProjects.flatMap(project => project.tags))].sort();
+
+      function renderCheckboxes(items, container, name) {
+        container.innerHTML = items.map(item => `
+          <label>
+            <input type="checkbox" name="${name}" value="${item}" />
+            ${item}
+          </label>
+        `).join('');
+      }
+
+      function getSelectedValues(name) {
+        return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(input => input.value);
+      }
+
+      function filterProjects() {
+        const query = searchInput.value.trim().toLowerCase();
+        const selectedCategories = getSelectedValues('category');
+        const selectedTechnologies = getSelectedValues('technology');
+
+        const filtered = enrichedProjects.filter(project => {
+          const matchesCategory = selectedCategories.length === 0 || selectedCategories.includes(project.category);
+          const matchesTechnology = selectedTechnologies.length === 0 || selectedTechnologies.some(tag => project.tags.includes(tag));
+          const matchesSearch = !query || [project.title, project.category, project.summary, project.tags.join(' ')].some(value => value.toLowerCase().includes(query));
+          return matchesCategory && matchesTechnology && matchesSearch;
+        });
+
+        renderProjectCards(filtered);
+      }
+
+      function renderProjectCards(items) {
+        countLabel.textContent = `${items.length} project${items.length === 1 ? '' : 's'}`;
+        if (items.length === 0) {
+          projectGrid.innerHTML = `<div class="no-results"><h3>No matching projects</h3><p>Try adjusting your search or filters.</p></div>`;
+          return;
+        }
+
+        projectGrid.innerHTML = items.map(project => `
+          <article class="project-card" data-project-id="${project.id}" tabindex="0">
+            <div class="project-card-header">
+              <span class="project-badge">${project.category}</span>
+              <h3>${project.title}</h3>
+              <p>${project.summary}</p>
+            </div>
+            <div class="project-card-tags">${project.tags.map(tag => `<span>${tag}</span>`).join('')}</div>
+            <button type="button" class="project-card-action">View details</button>
+          </article>
+        `).join('');
+      }
+
+      function openProjectModal(project) {
+        modalTitle.textContent = project.title;
+        modalCategory.textContent = project.category;
+        modalTeam.textContent = project.team;
+        modalTags.textContent = project.tags.join(' · ');
+        modalSummary.textContent = project.summary;
+        modalObjective.textContent = project.objective;
+        modalRequirements.textContent = project.requirements;
+        modalProcess.textContent = project.process;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeProjectModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      projectGrid.addEventListener('click', event => {
+        const card = event.target.closest('.project-card');
+        if (!card) return;
+        const project = enrichedProjects.find(item => item.id === card.dataset.projectId);
+        if (project) openProjectModal(project);
+      });
+
+      projectGrid.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        const card = event.target.closest('.project-card');
+        if (!card) return;
+        event.preventDefault();
+        const project = enrichedProjects.find(item => item.id === card.dataset.projectId);
+        if (project) openProjectModal(project);
+      });
+
+      modalClose.addEventListener('click', closeProjectModal);
+      modal.addEventListener('click', event => {
+        if (event.target === modal) closeProjectModal();
+      });
+
+      renderCheckboxes(categories, categoryFilters, 'category');
+      renderCheckboxes(technologies, technologyFilters, 'technology');
+      searchInput.addEventListener('input', filterProjects);
+      categoryFilters.addEventListener('change', filterProjects);
+      technologyFilters.addEventListener('change', filterProjects);
+      renderProjectCards(enrichedProjects);
+
+      // Applied filters UI
+      const appliedFilters = document.getElementById('applied-filters');
+      const clearSearchBtn = document.getElementById('clear-search');
+      const clearGroupBtns = Array.from(document.querySelectorAll('.btn-clear-group'));
+
+      function updateAppliedFilters() {
+        const search = searchInput.value.trim();
+        const cats = getSelectedValues('category');
+        const techs = getSelectedValues('technology');
+        const chips = [];
+
+        if (search) chips.push({ type: 'search', label: search });
+        cats.forEach(c => chips.push({ type: 'category', label: c }));
+        techs.forEach(t => chips.push({ type: 'technology', label: t }));
+
+        appliedFilters.innerHTML = chips.map(c => `
+          <button class="filter-chip" data-type="${c.type}" data-value="${c.label}" aria-label="Remove filter ${c.label}">
+            ${c.label} <span class="chip-x">✕</span>
+          </button>
+        `).join('');
+      }
+
+      function removeChip(type, value) {
+        if (type === 'search') {
+          searchInput.value = '';
+        } else {
+          const input = document.querySelector(`input[name="${type}"][value="${CSS.escape(value)}"]`);
+          if (input) input.checked = false;
+        }
+        filterProjects();
+        updateAppliedFilters();
+      }
+
+      appliedFilters.addEventListener('click', e => {
+        const btn = e.target.closest('.filter-chip');
+        if (!btn) return;
+        removeChip(btn.dataset.type, btn.dataset.value);
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        filterProjects();
+        updateAppliedFilters();
+      });
+
+      clearGroupBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const group = btn.dataset.group;
+          document.querySelectorAll(`input[name="${group}"]:checked`).forEach(cb => cb.checked = false);
+          filterProjects();
+          updateAppliedFilters();
+        });
+      });
+
+      // update chips on interaction
+      document.addEventListener('change', updateAppliedFilters);
+      searchInput.addEventListener('input', updateAppliedFilters);
+      updateAppliedFilters();
+    });
+  </script>
+</body>
+</html>
